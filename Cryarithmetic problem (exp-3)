@@ -1,0 +1,38 @@
+from itertools import permutations
+
+def solve_cryptarithmetic(puzzle):
+    words = puzzle.split()
+
+    unique_letters = set(''.join(words))
+
+    if len(unique_letters) > 10:
+        return None
+
+    digit_permutations = permutations(range(10), len(unique_letters))
+
+    for perm in digit_permutations:
+        letter_to_digit = dict(zip(unique_letters, perm))
+
+        digit_words = [
+            "".join(str(letter_to_digit[ch]) for ch in word)
+            for word in words
+        ]
+
+        if sum(int(i) for i in digit_words[:-1]) == int(digit_words[-1]):
+            return letter_to_digit
+
+    return None
+
+if __name__ == "__main__":
+    puzzle = input(
+        "Enter the cryptarithmetic puzzle in the format 'WORD1 WORD2 WORD3': "
+    )
+
+    solution = solve_cryptarithmetic(puzzle)
+
+    if solution:
+        print("Solution found:")
+        for letter, digit in solution.items():
+            print(f"{letter} = {digit}")
+    else:
+        print("No solution found.")
